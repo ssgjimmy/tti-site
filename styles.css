@@ -1,0 +1,494 @@
+/* Trusted Technology Innovations — one-page site
+   Palette and layout follow the retired GoDaddy site:
+   teal #00a4a6, ink #111, slate #708090, mist #f5f5f5.
+   Fonts: Josefin Sans (body) and Oswald (uppercase headings), SIL OFL. */
+
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/josefin-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/josefin-sans-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/oswald.woff2") format("woff2");
+}
+
+:root {
+  --teal: #00a4a6;
+  --teal-dark: #008588;
+  --ink: #111111;
+  --slate: #708090;
+  --mist: #f5f5f5;
+  --text: #2c2c2c;
+  --muted: #5a5a5a;
+  --line: #e2e2e2;
+  --white: #ffffff;
+  --max: 1120px;
+  --header-logo: 168px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--white);
+  font-family: "Josefin Sans", "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  border-top: 4px solid var(--teal);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--teal-dark);
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--white);
+  padding: 1.35rem 1.5rem 1.1rem;
+  text-align: center;
+}
+
+.logo {
+  width: var(--header-logo);
+  height: auto;
+  margin: 0 auto 0.85rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.4rem;
+}
+
+.nav a {
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--slate);
+  padding: 0.35rem 0;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--ink);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-height: 34rem;
+  background: var(--ink);
+}
+
+.hero-media {
+  min-height: 18rem;
+  overflow: hidden;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 55%;
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.25rem 3rem 3.4rem 2.75rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.hero-panel h1 {
+  margin: 0;
+  color: var(--white);
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+  line-height: 1.28;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-panel .lede {
+  margin: 1.15rem 0 1.85rem;
+  color: #d4d4d4;
+  font-size: 1.02rem;
+  font-weight: 300;
+  line-height: 1.55;
+  max-width: 28rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-light {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+  align-self: flex-start;
+}
+
+.btn-light:hover,
+.btn-light:focus-visible {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ---------- Title band ---------- */
+
+.band {
+  background: var(--white);
+  text-align: center;
+  padding: 2.6rem 1.5rem 2.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.band h2 {
+  margin: 0;
+  color: var(--slate);
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.6vw, 1.85rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+/* ---------- Shared sections ---------- */
+
+.section {
+  padding: 4.25rem 1.5rem;
+}
+
+.section-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.section h2 {
+  margin: 0 0 1.6rem;
+  color: var(--slate);
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.section p {
+  margin: 0 0 1rem;
+}
+
+.section p:last-child {
+  margin-bottom: 0;
+}
+
+.about-copy {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text);
+  font-size: 1.08rem;
+  font-weight: 400;
+}
+
+/* ---------- Services ---------- */
+
+.services {
+  background: var(--mist);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+  margin-top: 0.5rem;
+}
+
+.card {
+  background: var(--white);
+  padding: 1.75rem 1.5rem 1.85rem;
+  border-top: 3px solid var(--teal);
+}
+
+.card h3 {
+  margin: 0 0 0.7rem;
+  color: var(--ink);
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-weight: 500;
+  font-size: 1.02rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- Certifications ---------- */
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+  max-width: 46rem;
+  margin: 0.5rem auto 0;
+}
+
+.cert {
+  border: 1px solid var(--line);
+  padding: 1.6rem 1.4rem 1.7rem;
+  text-align: center;
+}
+
+.cert .kicker {
+  margin: 0 0 0.45rem;
+  color: var(--teal-dark);
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cert h3 {
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+  font-family: "Oswald", "Josefin Sans", sans-serif;
+  font-weight: 500;
+  font-size: 1.12rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.cert p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  background: var(--mist);
+}
+
+.contact-grid {
+  max-width: 36rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-copy {
+  text-align: center;
+}
+
+.contact-copy .intro {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+}
+
+.contact-copy .org {
+  margin: 0 0 0.25rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.contact-copy address {
+  margin: 0 0 1.4rem;
+  font-style: normal;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.contact-copy a.email-link {
+  display: inline-block;
+  margin-bottom: 1.35rem;
+  color: var(--teal-dark);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.contact-copy a.email-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--ink);
+  color: #c8c8c8;
+  text-align: center;
+  padding: 1.6rem 1.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-media {
+    min-height: 16rem;
+    height: 16rem;
+  }
+
+  .hero-panel {
+    padding: 2.4rem 1.5rem 2.6rem;
+  }
+
+  .hero-panel h1 {
+    font-size: clamp(1.4rem, 6.2vw, 1.85rem);
+    letter-spacing: 0.12em;
+  }
+
+  .cards,
+  .certs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 3.25rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root { --header-logo: 140px; }
+
+  .site-header {
+    padding: 1rem 1rem 0.85rem;
+  }
+
+  .nav {
+    gap: 0.15rem 1rem;
+  }
+
+  .band {
+    padding: 2rem 1rem;
+  }
+
+  .band h2 {
+    letter-spacing: 0.12em;
+  }
+
+  .hero-media {
+    height: 13.5rem;
+    min-height: 13.5rem;
+  }
+}
